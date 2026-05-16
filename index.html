@@ -1,0 +1,382 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#app{font-family:var(--font-sans);min-height:520px}
+.screen{display:none;flex-direction:column;align-items:center;width:100%}
+.screen.active{display:flex}
+
+.main-card{width:100%;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-lg);padding:2rem 1.75rem 1.75rem;display:flex;flex-direction:column;align-items:center}
+.drop-row{display:flex;gap:7px;align-items:flex-end;margin-bottom:1rem}
+.dp{border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.dp1{width:16px;height:20px;background:#9FE1CB}
+.dp2{width:24px;height:30px;background:#5DCAA5}
+.dp3{width:34px;height:42px;background:#1D9E75}
+.dp4{width:24px;height:30px;background:#5DCAA5}
+.dp5{width:16px;height:20px;background:#9FE1CB}
+.main-title{font-size:23px;font-weight:500;color:#085041;margin-bottom:3px;text-align:center}
+.main-sub{font-size:13px;color:#0F6E56;margin-bottom:1.4rem;text-align:center}
+.field-label{font-size:12px;font-weight:500;color:#085041;align-self:flex-start;margin-bottom:4px}
+.name-inp{width:100%;border:1.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:10px 13px;font-size:15px;background:#fff;color:var(--color-text-primary);outline:none;margin-bottom:14px}
+.name-inp:focus{border-color:#1D9E75}
+.start-btn{background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-lg);padding:13px 48px;font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s}
+.start-btn:hover{background:#0F6E56}
+.start-btn:active{transform:scale(.97)}
+.badge-row{display:flex;gap:8px;margin-top:1.1rem;flex-wrap:wrap;justify-content:center}
+.badge{background:#fff;border:0.5px solid #9FE1CB;border-radius:999px;padding:4px 13px;font-size:11px;color:#085041;display:flex;align-items:center;gap:4px}
+.badge i{font-size:13px;color:#1D9E75}
+
+.game-wrap{width:100%;padding-top:.75rem}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px}
+.pill{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:4px}
+.pill i{font-size:14px;color:#1D9E75}
+.pill.danger{border-color:#F0997B;color:#D85A30}
+.pill.danger i{color:#D85A30}
+.tbar-wrap{width:100%;height:6px;background:var(--color-background-secondary);border-radius:999px;margin-bottom:1.1rem;overflow:hidden}
+.tbar{height:100%;background:#1D9E75;border-radius:999px;transition:width 1s linear}
+.tbar.danger{background:#D85A30}
+
+.q-card{width:100%;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.25rem 1rem;margin-bottom:.9rem}
+.q-tag{display:inline-flex;align-items:center;gap:4px;background:#E1F5EE;border-radius:999px;padding:2px 11px;font-size:11px;color:#085041;font-weight:500;margin-bottom:.6rem}
+.q-tag i{font-size:12px;color:#1D9E75}
+.q-text{font-size:16px;font-weight:500;color:var(--color-text-primary);line-height:1.6;text-align:center}
+
+.ox-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:.7rem}
+.ox-btn{border:1.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);padding:16px 0;cursor:pointer;transition:background .12s,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ox-char{font-size:36px;line-height:1}
+.ox-lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.ox-btn:active{transform:scale(.95)}
+.ox-btn.o-btn:hover{background:#E1F5EE;border-color:#5DCAA5}
+.ox-btn.x-btn:hover{background:#FAECE7;border-color:#F0997B}
+.ox-btn.correct{background:#E1F5EE;border-color:#1D9E75;pointer-events:none}
+.ox-btn.wrong{background:#FAECE7;border-color:#D85A30;pointer-events:none}
+.ox-btn.disabled{pointer-events:none}
+
+.fb-row{min-height:44px;width:100%;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 13px;display:flex;align-items:flex-start;gap:9px;opacity:0;transition:opacity .2s;margin-bottom:.6rem}
+.fb-row.show{opacity:1}
+.fb-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.fb-dot.ok{background:#1D9E75}
+.fb-dot.ng{background:#D85A30}
+.fb-dot i{font-size:12px;color:#fff}
+.fb-verdict{font-size:12px;font-weight:500;margin-bottom:1px}
+.fb-verdict.ok{color:#085041}
+.fb-verdict.ng{color:#993C1D}
+.fb-exp{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+
+.chest-overlay{width:100%;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1rem;margin-bottom:.6rem;text-align:center}
+.chest-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem}
+.chest-title span{color:#1D9E75}
+.chest-grid{display:flex;gap:10px;justify-content:center}
+.chest-btn{width:90px;height:90px;border:2px solid #FAC775;border-radius:var(--border-radius-lg);background:#FAEEDA;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .12s,border-color .12s;font-size:11px;color:#633806;font-weight:500}
+.chest-btn:hover{background:#FAC775;border-color:#EF9F27}
+.chest-btn:active{transform:scale(.95)}
+.chest-btn.opened{pointer-events:none;border-color:#9FE1CB}
+.chest-btn.opened.plus{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.chest-btn.opened.minus{background:#FAECE7;border-color:#D85A30;color:#712B13}
+.chest-icon{font-size:30px;line-height:1}
+.chest-result{font-size:13px;font-weight:500}
+
+.over-card{width:100%;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.75rem 1.5rem;display:flex;flex-direction:column;align-items:center}
+.over-name{font-size:14px;color:var(--color-text-secondary);margin-bottom:.3rem}
+.over-emoji{font-size:48px;line-height:1;margin-bottom:.5rem}
+.over-score{font-size:50px;font-weight:500;color:#1D9E75;line-height:1}
+.over-score-lbl{font-size:13px;color:var(--color-text-secondary);margin-top:3px;margin-bottom:.4rem}
+.over-msg{font-size:15px;font-weight:500;color:var(--color-text-primary);text-align:center;margin-bottom:1.25rem}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-bottom:1.1rem}
+.stat-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.stat-n{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.stat-l{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.acc-wrap{width:100%;margin-bottom:1.25rem}
+.acc-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:5px}
+.acc-bg{width:100%;height:7px;background:var(--color-background-secondary);border-radius:999px;overflow:hidden}
+.acc-fill{height:100%;background:#1D9E75;border-radius:999px;transition:width .7s ease}
+
+.rank-section{width:100%;margin-bottom:1.25rem}
+.rank-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.rank-title i{font-size:15px}
+.rank-table{width:100%;border-collapse:collapse}
+.rank-row{display:flex;align-items:center;padding:7px 10px;border-radius:var(--border-radius-md);margin-bottom:3px}
+.rank-row.me{background:#E1F5EE;border:1px solid #9FE1CB}
+.rank-pos{width:28px;font-size:13px;font-weight:500;color:var(--color-text-tertiary);flex-shrink:0}
+.rank-pos.gold{color:#BA7517}
+.rank-pos.silver{color:#888780}
+.rank-pos.bronze{color:#D85A30}
+.rank-medal{font-size:16px;margin-right:2px}
+.rank-name{flex:1;font-size:13px;color:var(--color-text-primary)}
+.rank-name.me{font-weight:500;color:#085041}
+.rank-score{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.rank-score.me{color:#1D9E75}
+.rank-you-badge{font-size:10px;background:#E1F5EE;color:#085041;border-radius:999px;padding:1px 7px;margin-left:5px}
+
+.retry-btn{background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-lg);padding:11px 36px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s}
+.retry-btn:hover{background:#0F6E56}
+
+.score-pop{position:absolute;font-size:16px;font-weight:500;pointer-events:none;animation:popUp .9s ease forwards}
+@keyframes popUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">수력에너지 OX 퀴즈 — 이름 입력 후 45초 도전, 보물상자 보너스, 순위 확인</h2>
+
+<div id="app">
+
+<div id="s-main" class="screen active">
+  <div class="main-card">
+    <div class="drop-row"><div class="dp dp1"></div><div class="dp dp2"></div><div class="dp dp3"></div><div class="dp dp4"></div><div class="dp dp5"></div></div>
+    <div class="main-title">수력에너지 OX 퀴즈</div>
+    <div class="main-sub">중학생을 위한 에너지 상식 퀴즈!</div>
+    <div class="field-label">내 이름 입력</div>
+    <input class="name-inp" id="name-inp" type="text" placeholder="이름을 입력하세요" maxlength="10" />
+    <button class="start-btn" onclick="startGame()"><i class="ti ti-player-play" aria-hidden="true"></i> 게임 시작</button>
+    <div class="badge-row">
+      <div class="badge"><i class="ti ti-clock" aria-hidden="true"></i> 45초 도전</div>
+      <div class="badge"><i class="ti ti-box" aria-hidden="true"></i> 보물상자 보너스</div>
+      <div class="badge"><i class="ti ti-trophy" aria-hidden="true"></i> 순위 기록</div>
+    </div>
+  </div>
+</div>
+
+<div id="s-game" class="screen">
+  <div class="game-wrap">
+    <div class="hud">
+      <div class="pill"><i class="ti ti-user" aria-hidden="true"></i><span id="v-name">-</span></div>
+      <div class="pill" id="score-pill"><i class="ti ti-star" aria-hidden="true"></i><span id="v-score">0</span>점</div>
+      <div class="pill" id="timer-pill"><i class="ti ti-clock" aria-hidden="true"></i><span id="v-time">45</span>초</div>
+    </div>
+    <div class="tbar-wrap"><div class="tbar" id="tbar" style="width:100%"></div></div>
+    <div class="q-card">
+      <div class="q-tag"><i class="ti ti-droplet" aria-hidden="true"></i><span id="v-cat">기초</span></div>
+      <div class="q-text" id="v-q">문제</div>
+    </div>
+    <div class="ox-row">
+      <button class="ox-btn o-btn" id="btn-o" onclick="pick(true)">
+        <div class="ox-char">⭕</div><div class="ox-lbl">맞다 (O)</div>
+      </button>
+      <button class="ox-btn x-btn" id="btn-x" onclick="pick(false)">
+        <div class="ox-char">❌</div><div class="ox-lbl">틀리다 (X)</div>
+      </button>
+    </div>
+    <div class="fb-row" id="fb-row">
+      <div class="fb-dot" id="fb-dot"><i class="ti ti-check" id="fb-icon" aria-hidden="true"></i></div>
+      <div><div class="fb-verdict" id="fb-verdict"></div><div class="fb-exp" id="fb-exp"></div></div>
+    </div>
+    <div id="chest-area"></div>
+  </div>
+</div>
+
+<div id="s-over" class="screen">
+  <div class="over-card">
+    <div class="over-name" id="over-name">홍길동님의 결과</div>
+    <div class="over-emoji" id="over-emoji">🏆</div>
+    <div class="over-score" id="over-score">0</div>
+    <div class="over-score-lbl">최종 점수</div>
+    <div class="over-msg" id="over-msg">잘했어요!</div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-n" id="s-ok">0</div><div class="stat-l">정답</div></div>
+      <div class="stat-box"><div class="stat-n" id="s-ng">0</div><div class="stat-l">오답</div></div>
+      <div class="stat-box"><div class="stat-n" id="s-tot">0</div><div class="stat-l">푼 문제</div></div>
+    </div>
+    <div class="acc-wrap">
+      <div class="acc-labels"><span>정답률</span><span id="s-pct">0%</span></div>
+      <div class="acc-bg"><div class="acc-fill" id="acc-fill" style="width:0%"></div></div>
+    </div>
+    <div class="rank-section">
+      <div class="rank-title"><i class="ti ti-trophy" aria-hidden="true"></i> 전체 순위</div>
+      <div id="rank-list"></div>
+    </div>
+    <button class="retry-btn" onclick="resetGame()"><i class="ti ti-refresh" aria-hidden="true"></i> 다시 도전</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const QS=[
+  {q:"수력 발전은 물을 이용해서 전기를 만든다.",a:true,cat:"기초",exp:"물이 높은 곳에서 낮은 곳으로 흐르는 힘으로 전기를 만들어요!"},
+  {q:"댐은 강에 물을 모아두기 위해 만들어진 구조물이다.",a:true,cat:"기초",exp:"댐을 쌓아 물을 저장하고, 그 물을 흘려보내 전기를 만들어요."},
+  {q:"수력 발전에서 물은 위에서 아래로 떨어지며 터빈을 돌린다.",a:true,cat:"발전 원리",exp:"물이 떨어지는 힘으로 터빈을 돌려 전기를 만들어요!"},
+  {q:"수력 발전소는 연기를 뿜어 공기를 오염시킨다.",a:false,cat:"환경",exp:"수력 발전은 연기가 없어요! 물을 사용하기 때문에 공기를 오염시키지 않아요."},
+  {q:"수력 에너지는 재생 가능한 에너지이다.",a:true,cat:"재생에너지",exp:"물은 비가 오면 계속 채워지기 때문에 무한히 다시 쓸 수 있는 에너지예요!"},
+  {q:"가뭄이 심하면 수력 발전량이 줄어들 수 있다.",a:true,cat:"환경",exp:"비가 안 오면 댐에 물이 부족해져서 발전을 덜 하게 돼요."},
+  {q:"수력 발전은 석탄을 태워서 전기를 만든다.",a:false,cat:"기초",exp:"석탄을 태우는 건 화력 발전이에요. 수력 발전은 물의 힘만 사용해요!"},
+  {q:"터빈은 수력 발전에서 물의 힘을 받아 회전하는 장치이다.",a:true,cat:"발전 원리",exp:"터빈이 빙글빙글 돌면서 발전기를 작동시켜 전기가 만들어져요."},
+  {q:"물이 높은 곳에 있을수록 더 많은 에너지를 가진다.",a:true,cat:"발전 원리",exp:"높을수록 위치에너지가 크고, 떨어질 때 더 강한 힘이 생겨요!"},
+  {q:"수력 발전소를 만들면 주변 강이나 생태계에 영향을 줄 수 있다.",a:true,cat:"환경",exp:"댐을 만들면 물고기 이동이 막히고 주변 환경이 바뀔 수 있어요."},
+  {q:"수력 발전은 날씨와 전혀 상관없이 항상 일정하게 전기를 만든다.",a:false,cat:"환경",exp:"가뭄 때는 물이 부족해서 발전량이 줄어들어요."},
+  {q:"우리나라에도 수력 발전소가 있다.",a:true,cat:"기초",exp:"소양강댐, 청평댐 등 여러 수력 발전소가 우리나라에 있어요!"},
+  {q:"수력 발전은 이산화탄소를 거의 배출하지 않는다.",a:true,cat:"환경",exp:"발전할 때 연소가 없기 때문에 이산화탄소를 거의 내보내지 않아요."},
+  {q:"댐을 만들면 홍수를 조절하는 데도 도움이 된다.",a:true,cat:"기초",exp:"댐이 물을 저장해 홍수 때 갑자기 물이 넘치는 것을 막아줄 수 있어요."},
+  {q:"수력 발전은 태양이 있어야만 전기를 만들 수 있다.",a:false,cat:"기초",exp:"태양이 없어도 물만 있으면 밤낮 상관없이 전기를 만들 수 있어요!"},
+  {q:"바닷물의 밀물·썰물 힘으로도 전기를 만들 수 있다.",a:true,cat:"발전 원리",exp:"이걸 '조력 발전'이라고 해요. 바닷물의 움직임도 수력 에너지예요!"},
+  {q:"수력 발전은 한 번 만들면 오랫동안 사용할 수 있다.",a:true,cat:"기초",exp:"댐은 수십 년에서 백 년 넘게 사용할 수 있어요."},
+  {q:"발전기는 터빈이 돌아갈 때 전기를 만들어내는 장치이다.",a:true,cat:"발전 원리",exp:"터빈 → 발전기 순서로 연결되어, 터빈이 돌면 전기가 생겨요!"},
+  {q:"수력 발전은 화력 발전보다 연료비가 비싸다.",a:false,cat:"기초",exp:"물은 공짜니까 연료비가 거의 없어요! 화력은 석탄, 가스를 사야 해요."},
+  {q:"물의 흐름이 빠를수록 터빈이 더 빠르게 돌아간다.",a:true,cat:"발전 원리",exp:"물이 빠르게 흐를수록 터빈에 가해지는 힘이 커져 전기를 더 많이 만들어요!"},
+];
+
+const CHESTS=[
+  {label:"+20점 보너스!",val:20,type:"plus"},
+  {label:"+15점 보너스!",val:15,type:"plus"},
+  {label:"+5점 보너스!",val:5,type:"plus"},
+  {label:"-10점...",val:-10,type:"minus"},
+];
+const MOCK_LEADERBOARD=[
+  {name:"물방울왕",score:210},
+  {name:"에너지킹",score:185},
+  {name:"터빈마스터",score:160},
+  {name:"댐박사",score:140},
+  {name:"소양강히어로",score:115},
+];
+
+let playerName="",score=0,timeLeft=45,qi=0,correct=0,wrong=0,tmr=null,picked=false,shuffled=[],waitChest=false;
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function startGame(){
+  const inp=document.getElementById('name-inp');
+  playerName=inp.value.trim()||"이름없음";
+  score=0;timeLeft=45;qi=0;correct=0;wrong=0;picked=false;waitChest=false;
+  shuffled=shuffle(QS);
+  document.getElementById('v-name').textContent=playerName;
+  updateHUD();showQ();show('s-game');
+  if(tmr)clearInterval(tmr);
+  tmr=setInterval(tick,1000);
+}
+
+function tick(){
+  if(waitChest)return;
+  timeLeft--;updateHUD();
+  if(timeLeft<=0)endGame();
+}
+
+function updateHUD(){
+  document.getElementById('v-score').textContent=score;
+  document.getElementById('v-time').textContent=timeLeft;
+  const pct=Math.max(0,(timeLeft/45)*100);
+  const bar=document.getElementById('tbar');
+  bar.style.width=pct+'%';
+  const pill=document.getElementById('timer-pill');
+  if(timeLeft<=10){pill.classList.add('danger');bar.classList.add('danger')}
+  else{pill.classList.remove('danger');bar.classList.remove('danger')}
+}
+
+function showQ(){
+  if(qi>=shuffled.length){endGame();return}
+  picked=false;waitChest=false;
+  const q=shuffled[qi];
+  document.getElementById('v-cat').textContent=q.cat;
+  document.getElementById('v-q').textContent=q.q;
+  const fb=document.getElementById('fb-row');fb.classList.remove('show');
+  document.getElementById('chest-area').innerHTML='';
+  const bo=document.getElementById('btn-o'),bx=document.getElementById('btn-x');
+  bo.className='ox-btn o-btn';bx.className='ox-btn x-btn';
+}
+
+function pick(isO){
+  if(picked||waitChest)return;
+  picked=true;
+  const q=shuffled[qi];
+  const ok=(isO===q.a);
+  const bo=document.getElementById('btn-o'),bx=document.getElementById('btn-x');
+  bo.classList.add('disabled');bx.classList.add('disabled');
+  if(ok){score+=10;correct++;(isO?bo:bx).classList.add('correct')}
+  else{wrong++;(isO?bo:bx).classList.add('wrong');(q.a?bo:bx).classList.add('correct')}
+  updateHUD();
+  const fb=document.getElementById('fb-row');
+  const dot=document.getElementById('fb-dot'),icon=document.getElementById('fb-icon');
+  const verdict=document.getElementById('fb-verdict'),exp=document.getElementById('fb-exp');
+  if(ok){dot.className='fb-dot ok';icon.className='ti ti-check';verdict.className='fb-verdict ok';verdict.textContent='정답! +10점';}
+  else{dot.className='fb-dot ng';icon.className='ti ti-x';verdict.className='fb-verdict ng';verdict.textContent='아쉽지만 오답이에요';}
+  exp.textContent=q.exp;
+  fb.classList.add('show');
+  qi++;
+  if(ok){
+    waitChest=true;
+    setTimeout(()=>showChests(),700);
+  } else {
+    setTimeout(()=>{if(timeLeft>0&&qi<shuffled.length)showQ();else if(timeLeft>0)endGame();},1400);
+  }
+}
+
+function showChests(){
+  const area=document.getElementById('chest-area');
+  const shuffledChests=shuffle(CHESTS);
+  area.innerHTML=`<div class="chest-overlay">
+    <div class="chest-title"><span>${playerName}</span>님, 보물상자를 골라보세요!</div>
+    <div class="chest-grid" id="chest-grid">
+      ${shuffledChests.map((c,i)=>`<button class="chest-btn" onclick="openChest(${i})" data-val="${c.val}" data-type="${c.type}" data-label="${c.label}">
+        <div class="chest-icon">🎁</div>
+        <div>상자 ${i+1}</div>
+      </button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function openChest(idx){
+  const btns=document.querySelectorAll('.chest-btn');
+  btns.forEach(b=>b.style.pointerEvents='none');
+  const btn=btns[idx];
+  const val=parseInt(btn.dataset.val);
+  const type=btn.dataset.type;
+  const label=btn.dataset.label;
+  btn.classList.add('opened',type);
+  btn.innerHTML=`<div class="chest-icon">${type==='plus'?'✨':'💸'}</div><div class="chest-result">${label}</div>`;
+  score=Math.max(0,score+val);
+  updateHUD();
+  waitChest=false;
+  setTimeout(()=>{
+    if(timeLeft>0&&qi<shuffled.length)showQ();
+    else if(timeLeft>0)endGame();
+  },1300);
+}
+
+function getRankEmoji(pos){
+  if(pos===1)return'🥇';if(pos===2)return'🥈';if(pos===3)return'🥉';return'';
+}
+function getRankClass(pos){
+  if(pos===1)return'gold';if(pos===2)return'silver';if(pos===3)return'bronze';return'';
+}
+
+function endGame(){
+  clearInterval(tmr);
+  const total=correct+wrong;
+  const pct=total>0?Math.round((correct/total)*100):0;
+  document.getElementById('over-name').textContent=playerName+'님의 결과';
+  document.getElementById('over-score').textContent=score;
+  document.getElementById('s-ok').textContent=correct;
+  document.getElementById('s-ng').textContent=wrong;
+  document.getElementById('s-tot').textContent=total;
+  document.getElementById('s-pct').textContent=pct+'%';
+  setTimeout(()=>{document.getElementById('acc-fill').style.width=pct+'%'},150);
+  let emoji='',msg='';
+  if(score>=150){emoji='🏆';msg='완벽해요! 수력에너지 박사님!'}
+  else if(score>=100){emoji='🌊';msg='대단해요! 에너지 전문가 수준이에요!'}
+  else if(score>=60){emoji='💧';msg='잘했어요! 조금만 더 공부하면 완벽!'}
+  else if(score>=20){emoji='📚';msg='한 번 더 도전해 봐요!'}
+  else{emoji='🌱';msg='처음이라 어렵죠? 다시 도전해 봐요!'}
+  document.getElementById('over-emoji').textContent=emoji;
+  document.getElementById('over-msg').textContent=msg;
+
+  const allPlayers=[...MOCK_LEADERBOARD,{name:playerName,score,isMe:true}];
+  allPlayers.sort((a,b)=>b.score-a.score);
+  const myPos=allPlayers.findIndex(p=>p.isMe)+1;
+  const rankEl=document.getElementById('rank-list');
+  rankEl.innerHTML=allPlayers.map((p,i)=>{
+    const pos=i+1;
+    const isMe=!!p.isMe;
+    const medal=getRankEmoji(pos);
+    const posClass=getRankClass(pos);
+    return`<div class="rank-row${isMe?' me':''}">
+      <div class="rank-pos ${posClass}">${medal||pos}</div>
+      <div class="rank-name${isMe?' me':''}">${p.name}${isMe?'<span class="rank-you-badge">나</span>':''}</div>
+      <div class="rank-score${isMe?' me':''}">${p.score}점</div>
+    </div>`;
+  }).join('');
+
+  show('s-over');
+}
+
+function resetGame(){
+  document.getElementById('name-inp').value='';
+  show('s-main');
+}
+</script>
